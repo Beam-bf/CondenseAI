@@ -1,6 +1,8 @@
-# CondenseAI — Stage 2–4 working prototype
+# CondenseAI
 
-A connected Python/FastAPI simulation backend and React/Vite dashboard for condensate recovery, tank sizing, forecast-aware release, and lifecycle economics.
+How much water can an air conditioner recover, and how large should the storage tank be? CondenseAI connects a Python and FastAPI simulation to a React and Vite dashboard for comparing tank sizes, release strategies and lifecycle costs.
+
+The prototype uses synthetic inputs. Treat the results as scenario comparisons. Field measurements would be needed to validate a site-specific forecast.
 
 ## Important data-status statement
 The handoff archive contained `condensate_model.py`, a 5,000-row synthetic `condensate_dataset.csv`, formula/model reports, and a revised proposal. **It did not contain timestamped Dubai/NASA POWER weather data or an existing React application.** The CSV has 5,000 randomly generated independent rows and 17 columns (`T_out`, `RH_out`, `T_in`, `RH_in`, `f_out`, `airflow_m3h`, `T_coil`, `contact`, `run_share`, `efficiency`, `capacity_kw`, `T_mix`, `T_dew`, `condensing`, `dW_kg_per_kg`, `latent_kw`, `litres_day`); it has no timestamp/date column, so it is not a weather time series. The prototype therefore generates a deterministic *synthetic Dubai-like hourly profile* and uses the supplied psychrometric model. This is explicitly labelled in API responses and UI. The irrigation profile is an assumed low/moderate/high demand scenario, not validated ET0. Cost defaults are configurable assumptions, not verified supplier quotes or tariffs.

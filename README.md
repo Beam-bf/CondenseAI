@@ -4,7 +4,13 @@ How much water can an air conditioner recover, and how large should the storage 
 
 The prototype uses synthetic inputs. Treat the results as scenario comparisons. Field measurements would be needed to validate a site-specific forecast.
 
-## Important data-status statement
+![CondenseAI simulation inputs and decision dashboard](docs/dashboard.jpg)
+
+## First experiment
+
+Start the backend and frontend as described below. Use the default scenario, then change the demand setting while keeping the tank size fixed. Compare the recovered water and costs under the two assumptions. The browser calls the FastAPI service on port 8000. Use port 5173 for the frontend so the local API accepts its requests.
+
+## Simulation inputs
 The handoff archive contained `condensate_model.py`, a 5,000-row synthetic `condensate_dataset.csv`, formula/model reports, and a revised proposal. **It did not contain timestamped Dubai/NASA POWER weather data or an existing React application.** The CSV has 5,000 randomly generated independent rows and 17 columns (`T_out`, `RH_out`, `T_in`, `RH_in`, `f_out`, `airflow_m3h`, `T_coil`, `contact`, `run_share`, `efficiency`, `capacity_kw`, `T_mix`, `T_dew`, `condensing`, `dW_kg_per_kg`, `latent_kw`, `litres_day`); it has no timestamp/date column, so it is not a weather time series. The prototype therefore generates a deterministic *synthetic Dubai-like hourly profile* and uses the supplied psychrometric model. This is explicitly labelled in API responses and UI. The irrigation profile is an assumed low/moderate/high demand scenario, not validated ET0. Cost defaults are configurable assumptions, not verified supplier quotes or tariffs.
 
 ## Structure
